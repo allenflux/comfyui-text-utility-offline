@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-text-utility-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-Text-Utility with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.6.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-text-utility-offline"
+Upstream = "https://github.com/watarika/ComfyUI-Text-Utility"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-Text-Utility (Offline)"
+Icon = ""
