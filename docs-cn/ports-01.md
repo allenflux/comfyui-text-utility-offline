@@ -1,4 +1,4 @@
-# ComfyUI-Text-Utility · 接线图册
+# Text Utility · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `ConditionalTagProcessorNode`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Conditional Tag Processor"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["processed · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditional Tag Processor · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `LoadTextFile`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Load Text File"]
-    A["file_path · STRING<br/>file_name · STRING"] -->|必填| N
-    N -->|输出| Z["string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Text File · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,17 +48,7 @@ flowchart LR
 
 工作流标识 `ParsePromptCustom`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Parse Prompt (Custom)"]
-    A["text · STRING"] -->|必填| N
-    B["tags · STRING"] -->|可选| N
-    N -->|输出| Z["*<br/>*<br/>*<br/>*<br/>另有 19 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Parse Prompt (Custom) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -110,15 +84,7 @@ flowchart LR
 
 工作流标识 `ParsePromptFull`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Parse Prompt (Full)"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["prompt (STRING) · STRING<br/>negative_prompt (STRING) · STRING<br/>seed (INT) · INT<br/>steps (INT) · INT<br/>另有 19 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Parse Prompt (Full) · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -153,15 +119,7 @@ flowchart LR
 
 工作流标识 `ProcessWildcard`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Process Wildcard"]
-    A["wildcard_text · STRING<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Process Wildcard · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -175,15 +133,7 @@ flowchart LR
 
 工作流标识 `PromptsFromTextbox`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Prompts from textbox"]
-    A["wildcard_text · STRING<br/>seed · INT<br/>start · INT<br/>mode · COMBO<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["prompt · STRING<br/>line_counter · STRING<br/>total_counter · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompts from textbox · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -203,15 +153,7 @@ flowchart LR
 
 工作流标识 `RemoveComments`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Remove Comments"]
-    A["text · STRING<br/>line_comment · STRING<br/>block_comment_start · STRING<br/>block_comment_end · STRING<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Remove Comments · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,15 +171,7 @@ flowchart LR
 
 工作流标识 `ReplaceVariables`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Replace Variables"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["replaced_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Replace Variables · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -250,15 +184,7 @@ flowchart LR
 
 工作流标识 `ReplaceVariablesAndProcessWildcard`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Replace Variables and Process Wildcard (Loop)"]
-    A["text · STRING<br/>seed · INT<br/>remove_linefeed · COMBO<br/>normalize_commas · BOOLEAN<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Replace Variables and Process Wildcard (Loop) · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -277,15 +203,7 @@ flowchart LR
 
 工作流标识 `SaveTextFile`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Save Text File"]
-    A["text · STRING<br/>file_path · STRING<br/>file_name · STRING<br/>overwrite · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["filepath · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Text File · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

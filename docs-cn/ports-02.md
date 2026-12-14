@@ -1,4 +1,4 @@
-# ComfyUI-Text-Utility · 接线图册
+# Text Utility · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)
 
@@ -13,15 +13,7 @@
 
 工作流标识 `StringsFromTextbox`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Strings from textbox"]
-    A["text · STRING<br/>start · INT<br/>mode · COMBO<br/>repeats_per_line · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["prompt · STRING<br/>line_counter · STRING<br/>total_counter · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Strings from textbox · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -40,15 +32,7 @@ flowchart LR
 
 工作流标识 `StringsToList`　·　菜单 `text`
 
-```mermaid
-flowchart LR
-    N["Strings to List"]
-    A["text · STRING<br/>repeats_per_line · INT"] -->|必填| N
-    N -->|输出| Z["prompts · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Strings to List · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
