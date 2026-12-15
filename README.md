@@ -1,55 +1,86 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Text Utility · 批量替换提示词变量并展开通配符"></h1>
+# Text Utility
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/098-strip-comments.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把文本文件或多行输入整理成可批量使用的提示词。支持移除注释、替换变量、展开通配符和处理条件标签，解析后的文本还可写回文件。
+## 简介
 
-## 使用示例
+把文本文件或多行输入整理成可批量使用的提示词。
 
-![加载提示词文件 → 去掉文本注释 → 替换变量并展开通配符 → 保存处理后的文本](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 识别行注释和块注释，清理重复逗号
+- 在提示词中展开变量和条件标签
+- 用固定种子复现通配符的随机选择
+
+<a name="catalog"></a>
+
+[查看全部 12 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>批量展开提示词模板</summary>
+
+将常用提示词写成带变量和注释的模板，批量生成时再替换变量、展开通配符。把最终文本写回文件，方便复查每次采样的实际输入。
+
+相关节点　[Load Text File](docs-cn/ports-01.md#node-2) · [Remove Comments](docs-cn/ports-01.md#node-7) · [Replace Variables and Process Wildcard (Loop)](docs-cn/ports-01.md#node-9) · [Save Text File](docs-cn/ports-01.md#node-10)
+
+![批量展开提示词模板](docs-cn/art/workflow.svg)
+
+![Load Text File 接线图](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>删除行内块注释</summary>
+
+从 `river/*masked*/stone` 中移除块注释，直接拼接两侧文字。
+
+示例节点　[Remove Comments](docs-cn/ports-01.md#node-7)
+
+![删除行内块注释](docs-cn/art/node-007.svg)
+
+</details>
+
+<details>
+<summary>自定义提示词分段与输出</summary>
+
+![自定义提示词分段与输出](doc/image/Parse_Prompt_Custom.png)
+
+</details>
+
+<details>
+<summary>将每行文本按次数写入列表</summary>
+
+![将每行文本按次数写入列表](doc/image/Strings_to_List.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[删除行内块注释 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/098-strip-comments.json)
+
+预览文本应包含 `riverstone`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.6.5**　·　**12** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-text-utility-offline@1.6.5 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Conditional Tag Processor**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Parse Prompt (Full)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Conditional Tag Processor](docs-cn/ports-01.md#node-1) | `ConditionalTagProcessorNode` | 1 / 0 | `STRING` |
-| [Load Text File](docs-cn/ports-01.md#node-2) | `LoadTextFile` | 2 / 0 | `STRING` |
-| [Parse Prompt (Custom)](docs-cn/ports-01.md#node-3) | `ParsePromptCustom` | 1 / 1 | `*` |
-| [Parse Prompt (Full)](docs-cn/ports-01.md#node-4) | `ParsePromptFull` | 1 / 0 | `STRING` · `INT` · `FLOAT` … |
-| [Process Wildcard](docs-cn/ports-01.md#node-5) | `ProcessWildcard` | 2 / 0 | `STRING` |
-| [Prompts from textbox](docs-cn/ports-01.md#node-6) | `PromptsFromTextbox` | 6 / 0 | `STRING` |
-| [Remove Comments](docs-cn/ports-01.md#node-7) | `RemoveComments` | 6 / 0 | `STRING` |
-| [Replace Variables](docs-cn/ports-01.md#node-8) | `ReplaceVariables` | 1 / 0 | `STRING` |
-| [Replace Variables and Process Wildcard (Loop)](docs-cn/ports-01.md#node-9) | `ReplaceVariablesAndProcessWildcard` | 7 / 0 | `STRING` |
-| [Save Text File](docs-cn/ports-01.md#node-10) | `SaveTextFile` | 4 / 0 | `STRING` |
-| [Strings from textbox](docs-cn/ports-02.md#node-11) | `StringsFromTextbox` | 5 / 0 | `STRING` |
-| [Strings to List](docs-cn/ports-02.md#node-12) | `StringsToList` | 2 / 0 | `STRING` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
